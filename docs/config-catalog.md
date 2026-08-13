@@ -2230,7 +2230,7 @@ Source: [`packages/extensions/tool-cordis/src/index.ts:25`](../packages/extensio
 Requires: `tools` · `fs` · `systemPrompt`
 
 ```ts config-catalog
-/** Plugin config (all optional — `Config` supplies the defaults). */
+/** Plugin config for the filesystem read tools. */
 export interface Config {
   /** Default and maximum number of lines returned by one `read` call. */
   readLimit?: number
@@ -2243,7 +2243,7 @@ export interface Config {
 }
 ```
 
-Source: [`packages/fs/tool-fs/src/index.ts:25`](../packages/fs/tool-fs/src/index.ts)
+Source: [`packages/fs/tool-fs/src/config.ts:11`](../packages/fs/tool-fs/src/config.ts)
 
 ## `@deepseek-ai/dsh-tool-fs-search`
 

@@ -4,6 +4,8 @@ English | [中文](README.zh.md)
 
 The **model-facing filesystem tools** — `read`, `read_image`, `write`, `edit` — and their **executor**. This is the consumer layer of the filesystem stack: it owns tool names, JSON schemas, argument validation, prompt sections, **read windowing**, and result formatting. It reads/writes/edits through the `ctx.fs` provider contract ([`@deepseek-ai/dsh-fs`](../fs)) **directly**. The freshness/observation policy is contributed by a separate plugin ([`@deepseek-ai/dsh-fs-observation-policy`](../fs-observation-policy)) through the `fs/*` event gate; the tool is not method-coupled to it. Under a confining provider, the shared sandbox-policy service is required for per-session execution and the tool exposes escalation for filesystem mutations.
 
+The independently mountable `@deepseek-ai/dsh-tool-fs/read-only` entry registers `read` and, only with `ctx.attachments`, `read_image`; it never creates the mutation policy controller or registers `write` or `edit`. `read_image` may persist immutable image bytes through the attachment store, which is not a filesystem mutation. A deployment that must also forbid attachment persistence omits `ctx.attachments` or supplies a separately decided plugin.
+
 ```ts ignore-check
 // Default deployment: a ctx.fs provider, the policy plugin, then the tools.
 await ctx.plugin(LocalFileSystem, { cwd: process.cwd() }) // @deepseek-ai/dsh-fs-local

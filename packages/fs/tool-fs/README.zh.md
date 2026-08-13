@@ -4,6 +4,8 @@
 
 **面向模型的文件系统工具**（`read`、`read_image`、`write`、`edit`）及其**执行器**。这是文件系统栈的消费方层：拥有工具名称、JSON Schema、参数校验、提示词段、**读取窗口逻辑**和结果格式化。它**直接**通过 `ctx.fs` 提供方约定（[`@deepseek-ai/dsh-fs`](../fs)）读取／写入／编辑。新鲜度／观察策略由独立插件（[`@deepseek-ai/dsh-fs-observation-policy`](../fs-observation-policy)）通过 `fs/*` 事件门禁贡献；工具不与其方法耦合。使用施加沙箱限制的提供方时，逐会话执行需要共享沙箱策略服务，工具还会为文件系统变更提供升权路径。
 
+可独立挂载的 `@deepseek-ai/dsh-tool-fs/read-only` 入口只注册 `read`，并且仅在 `ctx.attachments` 存在时注册 `read_image`；它绝不创建变更策略控制器，也不注册 `write` 或 `edit`。`read_image` 可以通过附件存储持久化不可变图像字节，这不是文件系统变更。还必须禁止附件持久化的部署应省略 `ctx.attachments`，或提供一个经过独立决策的插件。
+
 ```ts ignore-check
 // Default deployment: a ctx.fs provider, the policy plugin, then the tools.
 await ctx.plugin(LocalFileSystem, { cwd: process.cwd() }) // @deepseek-ai/dsh-fs-local
