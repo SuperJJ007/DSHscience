@@ -6,7 +6,9 @@ import { afterEach, describe, expect, it } from 'vitest'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { Context } from '@deepseek-ai/cordis'
+import Include from '@deepseek-ai/cordis-plugin-include'
 import Loader from '@deepseek-ai/cordis-plugin-loader'
 import LocalAttachmentStore from '@deepseek-ai/dsh-attachment-local'
 import LocalFileSystem from '@deepseek-ai/dsh-fs-local'
@@ -68,6 +70,47 @@ describe('@deepseek-ai/dsh-tool-fs/read-only', () => {
       arguments: { file_path: 'note.txt' },
     })
     expect(result.isError).toBe(false)
+  })
+
+  it('resolves the source subpath from cordis.yml through Loader and registers only read', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'dsh-tool-fs-read-only-loader-'))
+    roots.push(root)
+    const configPath = join(root, 'cordis.yml')
+    await writeFile(configPath, [
+      "- name: '@deepseek-ai/dsh-tool-fs/read-only'",
+      '  config:',
+      ...Object.entries(readConfig).map(([key, value]) => `    ${key}: ${value}`),
+      '',
+    ].join('\n'))
+    const ctx = new Context()
+    ctx.baseUrl = pathToFileURL(root).href + '/'
+    await ctx.plugin(SystemPrompt)
+    await ctx.plugin(ToolRuntime)
+    await ctx.plugin(LocalFileSystem, { cwd: root })
+    await ctx.plugin(Loader)
+    ctx.loader.builtins.include = Include
+    ctx.loader.internal = {
+      version: 'v2',
+      async import(specifier: string) {
+        if (specifier !== '@deepseek-ai/dsh-tool-fs/read-only') {
+          throw new Error(`unexpected Loader import: ${specifier}`)
+        }
+        return (await import('../src/read-only.ts')) as object
+      },
+    } as unknown as NonNullable<typeof ctx.loader.internal>
+
+    await ctx.loader.create({
+      name: 'cordis:include',
+      config: { path: pathToFileURL(configPath).href },
+    })
+    await ctx.loader.await()
+
+    const entry = [...ctx.loader.entries()].find(candidate => candidate.options.name === '@deepseek-ai/dsh-tool-fs/read-only')
+    // Loader normalizes a function plugin to its apply callback; the entry
+    // name and roster prove the configured subpath supplied that callback.
+    expect(entry?.fiber?.runtime?.callback).toBe(ReadOnlyToolFs.apply)
+    expect(ctx.tools.schemas().map(schema => schema.name)).toEqual(['read'])
+    await ctx.fiber.dispose()
   })
 
   it('adds read_image only when attachments are mounted', async () => {

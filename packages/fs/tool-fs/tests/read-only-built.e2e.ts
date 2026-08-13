@@ -31,13 +31,18 @@ describe.skipIf(!built)('@deepseek-ai/dsh-tool-fs/read-only built subpath', () =
       const { default: SystemPrompt } = await import('@deepseek-ai/dsh-system-prompt')
       const { default: ToolRuntime } = await import('@deepseek-ai/dsh-tools')
       const { default: LocalFileSystem } = await import('@deepseek-ai/dsh-fs-local')
+      const root = await import('@deepseek-ai/dsh-tool-fs')
       const readOnly = await import('@deepseek-ai/dsh-tool-fs/read-only')
       const ctx = new Context()
       await ctx.plugin(SystemPrompt)
       await ctx.plugin(ToolRuntime)
       await ctx.plugin(LocalFileSystem, { cwd: process.cwd() })
       const fiber = await ctx.plugin(readOnly, ${JSON.stringify(readConfig)})
-      console.log(JSON.stringify({ name: readOnly.name, tools: ctx.tools.schemas().map(schema => schema.name) }))
+      console.log(JSON.stringify({
+        name: readOnly.name,
+        sameConfig: readOnly.Config === root.Config,
+        tools: ctx.tools.schemas().map(schema => schema.name),
+      }))
       await fiber.dispose()
     `
     const { exitCode, stdout, stderr } = await execa(process.execPath, ['--input-type=module', '-e', script], {
@@ -48,6 +53,6 @@ describe.skipIf(!built)('@deepseek-ai/dsh-tool-fs/read-only built subpath', () =
     })
 
     expect(exitCode, `stderr:\n${stderr}`).toBe(0)
-    expect(JSON.parse(stdout.trim())).toEqual({ name: 'tool-fs-read-only', tools: ['read'] })
+    expect(JSON.parse(stdout.trim())).toEqual({ name: 'tool-fs-read-only', sameConfig: true, tools: ['read'] })
   })
 })

@@ -4,9 +4,10 @@
  */
 
 import type { Context } from '@deepseek-ai/cordis'
+import { Config } from '@deepseek-ai/dsh-tool-fs'
 import { applyReadImageTool } from './read-image.ts'
 import { applyReadTool } from './read.ts'
-import { Config, resolveReadConfig } from './config.ts'
+import { resolveReadConfig } from './config.ts'
 
 /** Cordis plugin name used by loader diagnostics. */
 export const name = 'tool-fs-read-only'
