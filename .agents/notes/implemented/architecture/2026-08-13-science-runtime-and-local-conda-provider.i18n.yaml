@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-08-13-science-runtime-and-local-conda-provider.md
-2026-08-13-science-runtime-and-local-conda-provider.md: 091a9eed13cd58bb0f3e73a8d10bdfcbdfede43c
-2026-08-13-science-runtime-and-local-conda-provider.zh.md: 02ec5b4f697e75a01d8d9f6fab7e9f2b0bfb3971
+2026-08-13-science-runtime-and-local-conda-provider.md: df703e15c38c1a66ecfc0e005c0352087f23af77
+2026-08-13-science-runtime-and-local-conda-provider.zh.md: 4af4b1c462ce7f5ebb84dcc4b39c2d1fb9569f74
