@@ -76,9 +76,9 @@ retained projection 继续充当 duplicate guard。在普通首个 iteration 中
 
 只有 read-only plugin 获得不同 dependency、configuration semantics、implementation ownership 或 release lifecycle 时，独立 npm package 才合理。Phase 3 不产生这些条件。该 package-level 决策避免复制 read validation，并让 resolver ownership 与有效 subpath 先例保持一致。
 
-## C3.3 Science Consumer package
+## C3.3 Science Consumer package（已实现）
 
-创建 `packages/science/tool-science`，package 名为 `@deepseek-ai/dsh-tool-science`。它是现有 Science Session 与 Runtime capability 的 model-facing Consumer。其 static injection 只覆盖 registration 与 Session access 必需的 service。`scienceRuntime` 是 Host-plane optional service，在最早需要它的 operation 通过 `ctx.get('scienceRuntime')` 读取；不得声明 hard injection，以免让 preset 无法挂载，或用 Loader ordering 掩盖 deployment omission。缺少 Runtime 配置时，必须在首个依赖它的 model request 或 tool execution 前 loud failure。
+`packages/science/tool-science` 已实现，package 名为 `@deepseek-ai/dsh-tool-science`。它是现有 Science Session 与 Runtime capability 的 model-facing Consumer。其 static injection 只覆盖 registration 与 Session access 必需的 service。`scienceRuntime` 是 Host-plane optional service，在最早需要它的 operation 通过 `ctx.get('scienceRuntime')` 读取；不得声明 hard injection，以免让 preset 无法挂载，或用 Loader ordering 掩盖 deployment omission。缺少 Runtime 配置时，必须在首个依赖它的 model request 或 tool execution 前 loud failure。本 proposed note 的其余 Phase 3 slice 仍保持 proposed 状态。
 
 package config 有两个 required explicit value：`profileId` 指名 Runtime allowlist 中的一个 profile，`modeRevision` 指名写入 `ScienceModeRef` 的 deployment-owned Science prompt/tool revision。`profileId` 使用 Science Session decoder 已经强制的 durable safe-ID grammar 与 128-character maximum；`modeRevision` 必须 trimmed、non-empty，且最长 128 characters。二者都不提供 default，也不从 environment variable、filesystem discovery 或首个 Runtime profile 推断。Runtime 配置继续要求自己的显式 Host Cordis row，并包含已有 Conda prefix 的确切路径。
 

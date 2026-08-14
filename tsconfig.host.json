@@ -172,6 +172,7 @@
     { "path": "./packages/schedule/schedule" },
     { "path": "./packages/science/science-session" },
     { "path": "./packages/science/science-runtime" },
+    { "path": "./packages/science/tool-science" },
     { "path": "./packages/context/time-context" },
     { "path": "./packages/context/tmux-context" },
     { "path": "./packages/context/session-reference" },

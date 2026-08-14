@@ -46,6 +46,7 @@ import * as ToolBashPersistent from '@deepseek-ai/dsh-tool-bash-persistent'
 import * as ToolCordis from '@deepseek-ai/dsh-tool-cordis'
 import * as ToolFs from '@deepseek-ai/dsh-tool-fs'
 import * as ToolFsSearch from '@deepseek-ai/dsh-tool-fs-search'
+import * as ToolScience from '@deepseek-ai/dsh-tool-science'
 import * as ToolStrReplaceEditor from '@deepseek-ai/dsh-tool-str-replace-editor'
 import TerminalSessionService from '@deepseek-ai/dsh-terminal'
 import * as ToolPty from '@deepseek-ai/dsh-tool-terminal'
@@ -324,6 +325,18 @@ const TOOL_PACKAGES: ToolPackage[] = [
     },
     note:
       'glob and grep are unconditional discovery tools that spawn the packaged ripgrep binary (`@vscode/ripgrep`) through ctx.subprocess as ordinary foreground calls (never background jobs) — no host `rg` install and no shell layer. The catalog uses `sampleOverCapGlobResults: true`; deployments must choose that behavior explicitly. Capped results save the complete formatted list through the optional ctx.spillStore backend; returned locators are follow-up-readable/searchable when the backend exposes local paths in co-located deployments.',
+  },
+  {
+    pkg: '@deepseek-ai/dsh-tool-science',
+    dir: 'tool-science',
+    source: 'packages/science/tool-science/src/index.ts',
+    requires: ['ctx.tools', 'ctx.systemPrompt', 'an owning Science agent at execution time', 'ctx.scienceRuntime at first real assembly or run execution'],
+    writes: ['science/mode-bound and science/environment-bound at first real assembly', 'tool/call', 'tool/result'],
+    async mount(ctx) {
+      await ctx.plugin(ToolScience, { profileId: 'catalog', modeRevision: 'catalog-v1' })
+    },
+    note:
+      'The Consumer registers durable-state plus fresh Python/R run schemas without mounting a Runtime: catalog harvest is diagnostic assembly and never performs Host I/O. A real Science turn resolves ctx.scienceRuntime only to bind its durable environment or execute a run; no built-in preset composes this Consumer yet.',
   },
   {
     pkg: '@deepseek-ai/dsh-tool-terminal',

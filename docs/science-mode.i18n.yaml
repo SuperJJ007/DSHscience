@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/science-mode.md
-science-mode.md: fb564ed64387a84170167c5b6046cbb9c4379330
-science-mode.zh.md: 244331f2ad15f42be1dfdc6f90730d9a8cb7e741
+science-mode.md: 64a704bf7d9fc5421818971be2ce83dcc05c716a
+science-mode.zh.md: 4219541cc1b774f3c056665befe5ae35c7be3e21

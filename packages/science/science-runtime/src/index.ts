@@ -1,6 +1,8 @@
 /**
  * Folded local Conda implementation of the Phase 2 Science Runtime operation
- * service. It has no model-facing Consumer or shipped profile entry.
+ * service. The Runtime itself registers no model input; the existing
+ * `tool-science` Consumer calls `ctx.scienceRuntime`. No shipped profile entry
+ * composes that Consumer.
  *
  * @module @deepseek-ai/dsh-science-runtime
  */
@@ -61,7 +63,10 @@ declare module '@deepseek-ai/cordis' {
   }
 }
 
-/** Folded local Science Runtime provider with public types free of Host paths. */
+/**
+ * Folded local Science Runtime provider with public types free of Host paths;
+ * it registers no model input, while `tool-science` consumes ctx.scienceRuntime.
+ */
 export class ScienceRuntime extends Service implements ScienceRuntimeService {
   static inject = inject
   static Config: z<Config> = configSchema

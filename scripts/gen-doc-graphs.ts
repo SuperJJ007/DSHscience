@@ -446,8 +446,8 @@ const SERVICE_ROLES: ServiceRole[] = [
     pkg: 'science-runtime',
     title: 'Host-local Science Runtime operations',
     mode: 'core',
-    consumers: [],
-    note: 'The folded Phase 2 provider observes configured local Conda prefixes and appends Science environment/run facts through shared subprocess and sandbox services; it has no model-facing Consumer or shipped profile entry.',
+    consumers: ['tool-science'],
+    note: 'The folded provider observes configured local Conda prefixes and appends Science environment/run facts through shared subprocess and sandbox services. Runtime itself registers no model input; tool-science consumes ctx.scienceRuntime, but no shipped preset composes that Consumer.',
   },
   {
     key: 'fs',

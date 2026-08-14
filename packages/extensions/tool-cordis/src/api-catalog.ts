@@ -650,7 +650,7 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
   },
   {
     key: 'scienceRuntime',
-    summary: 'Folded local Science Runtime provider with public types free of Host paths.',
+    summary: 'Folded local Science Runtime provider with public types free of Host paths; it registers no model input, while `tool-science` consumes ctx.scienceRuntime.',
     methods: [
       {
         signature: 'async bindEnvironment(request: BindScienceEnvironmentRequest): Promise<ScienceEnvironmentBinding>',

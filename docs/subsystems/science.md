@@ -93,7 +93,7 @@ interface ScienceProjection {
 
 The package root exposes the durable identifiers, event types, strict decoders, and replay result that consumers need. Mutable fold state, transitions, witness construction, checkpoint validation, and projection-state operations stay internal. Incremental application avoids full-witness replay on every live event, but immutable collection copying and witness retention still grow with history; the implementation makes no constant-time claim and defers paging or compaction until measurement warrants it.
 
-The runtime is the only Phase 2 owner of `science/environment-bound`, `science/run-started`, and `science/run-finished`. It requires an exact live Session, direct argv, an empty child environment base, full sandbox enforcement, private Host scratch, and whole-tree quiescence before terminal publication. It does not add a tool, prompt, preset, UI, chart, or Outcome consumer; later Consumers call `ctx.scienceRuntime` rather than appending runtime facts themselves.
+The runtime is the only Phase 2 owner of `science/environment-bound`, `science/run-started`, and `science/run-finished`. It requires an exact live Session, direct argv, an empty child environment base, full sandbox enforcement, private Host scratch, and whole-tree quiescence before terminal publication. It registers no model input; `tool-science` consumes `ctx.scienceRuntime`, while no shipped preset composes that Consumer.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
@@ -107,7 +107,7 @@ Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnp
 
 ### `ctx.scienceRuntime` — `ScienceRuntime`
 
-Folded local Science Runtime provider with public types free of Host paths.
+Folded local Science Runtime provider with public types free of Host paths; it registers no model input, while `tool-science` consumes ctx.scienceRuntime.
 
 ```ts cordis-catalog
 /**
@@ -128,5 +128,5 @@ async bindEnvironment(request: BindScienceEnvironmentRequest): Promise<ScienceEn
 async startRun(request: StartScienceRunRequest): Promise<ScienceRunHandle>
 ```
 
-Source: [`packages/science/science-runtime/src/index.ts:65`](../../packages/science/science-runtime/src/index.ts)
+Source: [`packages/science/science-runtime/src/index.ts:70`](../../packages/science/science-runtime/src/index.ts)
 <!-- END GENERATED cordis-surface -->

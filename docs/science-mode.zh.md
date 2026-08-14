@@ -56,6 +56,6 @@ run 调用方传入精确 Session、语言、代码，以及授权本次操作�
 
 ## 产品链路闭合
 
-当前源码链路止于不面向模型的 Runtime API 和持久 Science projection。随附 profile 尚未绑定 Science mode、向模型提供 Science context、注册 Python/R Science 工具、发布 chart 或 Outcome fact，也未渲染 Science Details view。因此，加载这些包只能证明组合与 API 可用，不能证明用户已经能看到 Science Mode。
+`tool-science` 会在首次真实 Science assembly 中绑定状态，替换动态 environment context，并注册 durable-state、Python 和 R 工具。它仅是 Consumer：没有随包交付的 profile 组合它，它也不发布 chart 或 Outcome fact，或渲染 Science Details view。因此，加载这些包只能证明组合与 API 可用，不能证明用户已经能看到 Science Mode。
 
 [Science MVP 决策记录](../.agents/notes/proposed/feature/2026-08-12-science-mode-core-mvp.md#delivery-stages)分配了其余责任及其实现顺序。Phase 3 修改源码前，必须一起冻结 prompt、compaction、preset、query 与 tool 约定，确保首次可以调用 Science 工具的模型请求同时获得可重建的环境上下文。

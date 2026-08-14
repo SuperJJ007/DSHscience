@@ -2377,6 +2377,22 @@ export interface Config {
 
 来源：[`packages/workflow/tool-ralph/src/index.ts:23`](../packages/workflow/tool-ralph/src/index.ts)
 
+## `@deepseek-ai/dsh-tool-science`
+
+需要：`tools` · `systemPrompt`
+
+```ts config-catalog
+/** Deployment-authored Science prompt and Runtime selection. */
+export interface Config {
+  /** Runtime allowlist profile selected for the calling Science session. */
+  readonly profileId: string
+  /** Durable revision for the prompt and tool behavior this deployment exposes. */
+  readonly modeRevision: string
+}
+```
+
+来源：[`packages/science/tool-science/src/config.ts:8`](../packages/science/tool-science/src/config.ts)
+
 ## `@deepseek-ai/dsh-tool-session-query`
 
 需要：`tools` · `systemPrompt` · `sessionQuery`

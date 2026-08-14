@@ -12,6 +12,7 @@ import type {
   ScienceRunStarted,
   ScienceRunTerminal,
 } from '@deepseek-ai/dsh-science-session'
+import { HarnessError } from '@deepseek-ai/dsh-llm'
 import type { Session } from '@deepseek-ai/dsh-session'
 
 /** Stable rejection codes for Science Runtime operations. */
@@ -29,18 +30,18 @@ export type ScienceRuntimeErrorCode =
   | 'TERMINAL_COMMIT_FAILED'
 
 /** Typed error for a Runtime operation that cannot return a durable value. */
-export class ScienceRuntimeError extends Error {
+export class ScienceRuntimeError extends HarnessError {
   /**
    * @param code - Stable operation failure classification.
    * @param message - Safe caller-facing explanation.
    * @param options - Original operational failure when one exists.
    */
   constructor(
-    readonly code: ScienceRuntimeErrorCode,
+    override readonly code: ScienceRuntimeErrorCode,
     message: string,
     options?: { readonly cause?: unknown },
   ) {
-    super(message, options)
+    super(message, code, options)
     this.name = 'ScienceRuntimeError'
   }
 }

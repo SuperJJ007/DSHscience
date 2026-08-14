@@ -93,7 +93,7 @@ interface ScienceProjection {
 
 package root 只公开消费方所需的 durable identifier、event type、严格 decoder 与 replay result。mutable fold state、transition、witness construction、checkpoint validation 与 projection-state operation 保持内部可见。incremental apply 避免每条 live event 都执行 full-witness replay，但 immutable collection copy 与 witness retention 仍会随历史增长；实现不主张 constant-time，paging 或 compaction 要等测量结果证明需要时再引入。
 
-runtime 是 Phase 2 中 `science/environment-bound`、`science/run-started` 与 `science/run-finished` 的唯一 owner。它要求精确的 live Session、direct argv、空 child environment base、full sandbox enforcement、私有 Host scratch，以及 terminal publication 前的整棵 process tree quiescence。它不添加 tool、prompt、preset、UI、chart 或 Outcome consumer；后续 Consumer 调用 `ctx.scienceRuntime`，而不是自行追加 runtime fact。
+runtime 是 Phase 2 中 `science/environment-bound`、`science/run-started` 与 `science/run-finished` 的唯一 owner。它要求精确的 live Session、direct argv、空 child environment base、full sandbox enforcement、私有 Host scratch，以及 terminal publication 前的整棵 process tree quiescence。它不注册模型输入；`tool-science` 消费 `ctx.scienceRuntime`，且没有随包交付的 preset 组合该 Consumer。
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 
@@ -107,7 +107,7 @@ Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnp
 
 ### `ctx.scienceRuntime` — `ScienceRuntime`
 
-Folded local Science Runtime provider with public types free of Host paths.
+Folded local Science Runtime provider with public types free of Host paths; it registers no model input, while `tool-science` consumes ctx.scienceRuntime.
 
 ```ts cordis-catalog
 /**
@@ -128,5 +128,5 @@ async bindEnvironment(request: BindScienceEnvironmentRequest): Promise<ScienceEn
 async startRun(request: StartScienceRunRequest): Promise<ScienceRunHandle>
 ```
 
-Source: [`packages/science/science-runtime/src/index.ts:65`](../../packages/science/science-runtime/src/index.ts)
+Source: [`packages/science/science-runtime/src/index.ts:70`](../../packages/science/science-runtime/src/index.ts)
 <!-- END GENERATED cordis-surface -->

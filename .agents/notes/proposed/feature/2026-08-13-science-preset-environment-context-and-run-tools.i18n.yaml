@@ -2,5 +2,5 @@
 # side as of the last confirmed-consistent state. Both languages carry equal authority;
 # after editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-08-13-science-preset-environment-context-and-run-tools.md
-2026-08-13-science-preset-environment-context-and-run-tools.md: 86520a33a49c0a3437a4075ac8948fda2877c5fa
-2026-08-13-science-preset-environment-context-and-run-tools.zh.md: e81bef49ec197287a0fbbd3b95b2b9f8323fb975
+2026-08-13-science-preset-environment-context-and-run-tools.md: 499aa9e6d7b8efd7a348750a2663ac9677a1710f
+2026-08-13-science-preset-environment-context-and-run-tools.zh.md: c3f07ca50431c60508da9decf248ea8a30d7078a

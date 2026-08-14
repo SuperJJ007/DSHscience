@@ -13,6 +13,7 @@
     { "path": "../../util/home-paths" },
     { "path": "../../util/timeout" },
     { "path": "../../core/session" },
+    { "path": "../../llm/llm" },
     { "path": "../../sandbox/sandbox" },
     { "path": "../../subprocess/subprocess" },
     { "path": "../science-session" },

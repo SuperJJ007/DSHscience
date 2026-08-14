@@ -56,6 +56,6 @@ The generic seams already exist for prompt assembly, tools, Session events, proj
 
 ## Product closure
 
-The source path currently ends at the non-model-facing Runtime API and the durable Science projection. No shipped profile binds Science mode, presents Science context to a model, registers Python/R Science tools, publishes chart or Outcome facts, or renders a Science Details view. Loading the packages therefore proves composition and API availability, not a user-visible Science Mode.
+`tool-science` binds the first real Science assembly, replaces the dynamic environment context, and registers durable-state, Python, and R tools. It is a Consumer only: no shipped profile composes it, and it does not publish chart or Outcome facts or render a Science Details view. Loading the packages therefore proves composition and API availability, not a user-visible Science Mode.
 
 The [Science MVP Decision Record](../.agents/notes/proposed/feature/2026-08-12-science-mode-core-mvp.md#delivery-stages) assigns those remaining responsibilities and their order. Before Phase 3 source changes, its prompt, compaction, preset, query, and tool contracts must be frozen together so the first model request that can invoke a Science tool also receives reconstructable environment context.

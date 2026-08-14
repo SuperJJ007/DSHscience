@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-`@deepseek-ai/dsh-science-runtime` provides the folded, host-local Conda Runtime for durable Science environment and run facts. It owns `ctx.scienceRuntime`, private per-Session scratch, direct Python/R argv construction, stable prefix observation, exact-Session leases, and terminal result classification. It has no model-facing Consumer: it registers no tool, prompt, preset, UI, chart, or Outcome behavior.
+`@deepseek-ai/dsh-science-runtime` provides the folded, host-local Conda Runtime for durable Science environment and run facts. It owns `ctx.scienceRuntime`, private per-Session scratch, direct Python/R argv construction, stable prefix observation, exact-Session leases, and terminal result classification. The Runtime itself registers no model input: the existing `@deepseek-ai/dsh-tool-science` Consumer calls `ctx.scienceRuntime` to register its tools and prompt context. No shipped profile composes that Consumer.
 
 ## Composition
 
@@ -56,7 +56,7 @@ The command reports Python and R independently as `PASS`, `FAIL`, or `NOT-RUN`; 
 
 ## Model Experience
 
-None, as the Runtime exposes non-model-facing operations for a later Science tool Consumer and registers no prompt context.
+None, as the Runtime itself registers no model input; `dsh-tool-science` owns the prompt context and tools that consume `ctx.scienceRuntime`.
 
 #### KV Cache effect
 
@@ -64,7 +64,7 @@ None; the Runtime neither assembles nor sends provider requests.
 
 ## Known Limitations and Deferred Work
 
-- **No production Consumer** — Phase 2 intentionally supplies no Science tool, preset, prompt, UI, chart, or Outcome consumer; a later Consumer injects `ctx.scienceRuntime` rather than appending runtime events itself.
+- **No built-in preset** — `@deepseek-ai/dsh-tool-science` is the existing Science Consumer, but no shipped preset composes it. Charts, Outcome publication, and UI remain separate work.
 - **Existing local prefixes only** — observations are fingerprints, not reproducible-environment locks, and the Runtime never manages Conda packages or environments.
 - **File-write confinement only** — full sandbox enforcement limits documented file writes but does not claim file-read, network, syscall, or scientific-validity isolation.
 - **Host-local execution only** — a remote subprocess provider and a partial sandbox backend fail closed because this implementation owns private Host scratch.
