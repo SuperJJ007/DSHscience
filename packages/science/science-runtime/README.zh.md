@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-`@deepseek-ai/dsh-science-runtime` 提供折叠的、host-local 的 Conda Science Runtime。它拥有 `ctx.scienceRuntime`、按 Session 隔离的私有 scratch、Python/R direct argv 构造、稳定 prefix 观测、精确 Session lease 与终态结果分类。Runtime 自身不注册模型输入：现有的 `@deepseek-ai/dsh-tool-science` Consumer 通过 `ctx.scienceRuntime` 注册工具和提示词上下文。没有随包交付的 profile 会组合该 Consumer。
+`@deepseek-ai/dsh-science-runtime` 提供折叠的、host-local 的 Conda Science Runtime。它拥有 `ctx.scienceRuntime`、按 Session 隔离的私有 scratch、Python/R direct argv 构造、稳定 prefix 观测、精确 Session lease 与终态结果分类。Runtime 自身不注册模型输入：随包交付的 `science` preset 中的 `@deepseek-ai/dsh-tool-science` Consumer 通过 `ctx.scienceRuntime` 注册工具和提示词上下文。
 
 ## 组装
 
@@ -64,7 +64,7 @@ pnpm --filter @deepseek-ai/dsh-science-runtime test:real-acceptance
 
 ## 已知限制与暂缓事项
 
-- **没有内置 preset** — `@deepseek-ai/dsh-tool-science` 是现有的 Science Consumer，但没有随包交付的 preset 组合它。图表、Outcome 发布和 UI 仍是独立工作。
+- **显式 Runtime deployment** — 随包交付的 Web Host 挂载 Science Session domain 和 invariant，但 `science` preset 不挂载此 Host service、不发现 Conda，也不选择 prefix。图表、Outcome 发布和 UI 仍是独立工作。
 - **只使用已有的本地 prefix** — observation 是 fingerprint，不是可复现环境锁；Runtime 从不管理 Conda package 或 environment。
 - **仅 file-write confinement** — full sandbox enforcement 限制所述的 file write，但不宣称隔离 file read、network、syscall 或科学有效性。
 - **仅 host-local execution** — remote subprocess provider 和 partial sandbox backend 会 fail closed，因为此实现拥有私有 Host scratch。

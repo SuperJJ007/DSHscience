@@ -93,7 +93,7 @@ interface ScienceProjection {
 
 package root 只公开消费方所需的 durable identifier、event type、严格 decoder 与 replay result。mutable fold state、transition、witness construction、checkpoint validation 与 projection-state operation 保持内部可见。incremental apply 避免每条 live event 都执行 full-witness replay，但 immutable collection copy 与 witness retention 仍会随历史增长；实现不主张 constant-time，paging 或 compaction 要等测量结果证明需要时再引入。
 
-runtime 是 Phase 2 中 `science/environment-bound`、`science/run-started` 与 `science/run-finished` 的唯一 owner。它要求精确的 live Session、direct argv、空 child environment base、full sandbox enforcement、私有 Host scratch，以及 terminal publication 前的整棵 process tree quiescence。它不注册模型输入；`tool-science` 消费 `ctx.scienceRuntime`，且没有随包交付的 preset 组合该 Consumer。
+runtime 是 Phase 2 中 `science/environment-bound`、`science/run-started` 与 `science/run-finished` 的唯一 owner。它要求精确的 live Session、direct argv、空 child environment base、full sandbox enforcement、私有 Host scratch，以及 terminal publication 前的整棵 process tree quiescence。它不注册模型输入；随包交付的 `science` preset 把 `tool-science` 组合为其面向模型的 Consumer。随包交付的 Web Host 挂载 Science Session domain 和 invariant，而 deployment 显式提供 Runtime。
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 

@@ -93,7 +93,7 @@ interface ScienceProjection {
 
 The package root exposes the durable identifiers, event types, strict decoders, and replay result that consumers need. Mutable fold state, transitions, witness construction, checkpoint validation, and projection-state operations stay internal. Incremental application avoids full-witness replay on every live event, but immutable collection copying and witness retention still grow with history; the implementation makes no constant-time claim and defers paging or compaction until measurement warrants it.
 
-The runtime is the only Phase 2 owner of `science/environment-bound`, `science/run-started`, and `science/run-finished`. It requires an exact live Session, direct argv, an empty child environment base, full sandbox enforcement, private Host scratch, and whole-tree quiescence before terminal publication. It registers no model input; `tool-science` consumes `ctx.scienceRuntime`, while no shipped preset composes that Consumer.
+The runtime is the only Phase 2 owner of `science/environment-bound`, `science/run-started`, and `science/run-finished`. It requires an exact live Session, direct argv, an empty child environment base, full sandbox enforcement, private Host scratch, and whole-tree quiescence before terminal publication. It registers no model input; the shipped `science` preset composes `tool-science` as its model-facing Consumer. The shipped Web Host mounts the Science Session domain and invariant, while a deployment explicitly provides the Runtime.
 
 <!-- BEGIN GENERATED cordis-surface (gen-cordis-catalog.ts) — do not edit between markers -->
 

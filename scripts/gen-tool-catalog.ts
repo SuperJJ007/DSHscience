@@ -336,7 +336,7 @@ const TOOL_PACKAGES: ToolPackage[] = [
       await ctx.plugin(ToolScience, { profileId: 'catalog', modeRevision: 'catalog-v1' })
     },
     note:
-      'The Consumer registers durable-state plus fresh Python/R run schemas without mounting a Runtime: catalog harvest is diagnostic assembly and never performs Host I/O. A real Science turn resolves ctx.scienceRuntime only to bind its durable environment or execute a run; no built-in preset composes this Consumer yet.',
+      'The Consumer registers durable-state plus fresh Python/R run schemas without mounting a Runtime: catalog harvest is diagnostic assembly and never performs Host I/O. A real Science turn resolves ctx.scienceRuntime only to bind its durable environment or execute a run. The shipped science preset composes this Consumer; its Runtime remains explicit deployment configuration.',
   },
   {
     pkg: '@deepseek-ai/dsh-tool-terminal',

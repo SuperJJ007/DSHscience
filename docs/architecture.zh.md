@@ -97,7 +97,7 @@ turn/end
 
 持久领域读取模型遵守同一条权威边界。领域拥有唯一的权威事件折叠，并从该折叠派生公开投影；通用的 [session-projection 注册表](../packages/session/session-projection/README.md)拥有 live 驱动、水位线、缓存准入与通知。领域可以提供 checkpoint 状态 schema 以拒绝 schema-invalid 的私有缓存行，为 provenance 较重的状态提供内嵌水位 extractor 以绑定外层缓存行 seq，也可以在回放证据推进而公开值不变时提供公开 view 变化断言。持久投影写入会等待该精确 Session lifecycle 的日志持久排空，并按 session id 串行化。缓存状态永远只是可丢弃的捷径，不是第二份事实来源。带有完整 provenance 严格折叠的示例见 [Science Session 领域](subsystems/science.md)。
 
-host-local 的 [Science Runtime](../packages/science/science-runtime/README.md) 拥有会成为 Science environment 和 run event 的外部事实。它组合既有的 `ctx.subprocess` 与 `ctx.sandbox` provider，在拥有私有 Host scratch 前要求 host-local execution world 与 full confinement，并在每次 event commit 时重新检查精确的 live Session。[`tool-science`](../packages/science/tool-science/README.md) 是面向模型的 Consumer：它调用 `ctx.scienceRuntime`，而不是自行追加这些 fact。尚无内置 preset 组合该 Consumer。
+host-local 的 [Science Runtime](../packages/science/science-runtime/README.md) 拥有会成为 Science environment 和 run event 的外部事实。它组合既有的 `ctx.subprocess` 与 `ctx.sandbox` provider，在拥有私有 Host scratch 前要求 host-local execution world 与 full confinement，并在每次 event commit 时重新检查精确的 live Session。[`tool-science`](../packages/science/tool-science/README.md) 是面向模型的 Consumer：它调用 `ctx.scienceRuntime`，而不是自行追加这些 fact。随包交付的 `science` preset 组合该 Consumer；其 Runtime 仍是显式 deployment configuration。
 
 [Science Mode 执行链路](science-mode.md)把该领域与 Runtime 映射到周围的 composition、prompt、tool、attachment、projection 和 client 扩展点。
 

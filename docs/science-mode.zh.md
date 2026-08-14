@@ -56,6 +56,6 @@ run 调用方传入精确 Session、语言、代码，以及授权本次操作�
 
 ## 产品链路闭合
 
-`tool-science` 会在首次真实 Science assembly 中绑定状态，替换动态 environment context，并注册 durable-state、Python 和 R 工具。它仅是 Consumer：没有随包交付的 profile 组合它，它也不发布 chart 或 Outcome fact，或渲染 Science Details view。因此，加载这些包只能证明组合与 API 可用，不能证明用户已经能看到 Science Mode。
+随包交付的 `science` preset 把 `tool-science` 与简短 Science persona、只读 filesystem tool、search、compaction、skill、ask-user 和 todo 组合在一起。它排除 shell、filesystem mutation、delegation、workflow、Goal、Code Mode、self-modification 和 chart publication。任何准入 Science event 的 Host 都必须挂载 Science Session domain 和 invariant；随包交付的 Web Host 已挂载。preset 只是 Consumer 组合：deployment 仍须显式提供带 allowlist 现有 prefix 的 Runtime；它不发布 chart 或 Outcome fact，也不渲染 Science Details view。
 
-[Science MVP 决策记录](../.agents/notes/proposed/feature/2026-08-12-science-mode-core-mvp.md#delivery-stages)分配了其余责任及其实现顺序。Phase 3 修改源码前，必须一起冻结 prompt、compaction、preset、query 与 tool 约定，确保首次可以调用 Science 工具的模型请求同时获得可重建的环境上下文。
+[Science MVP 决策记录](../.agents/notes/proposed/feature/2026-08-12-science-mode-core-mvp.md#delivery-stages)仍是整体 Phase 3 尚待验证与最终验收的权威。交付此 preset 本身不代表完成 Phase 3；后续验收必须保留每个可调用 Science tool 的首个 model request 所用、可重建的 environment context。

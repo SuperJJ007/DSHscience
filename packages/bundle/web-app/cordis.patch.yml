@@ -408,6 +408,17 @@
 # `dsh-agent-presets`' own default (`includeUserRoot`), so a composition that
 # never reaches that patch still finds a person's presets.
 - insert:
+    # Science events are a durable Session domain. The runtime remains an
+    # explicit deployment row; presets contribute only the Consumer.
+    - id: invariants
+      name: '@deepseek-ai/dsh-invariants'
+
+    - id: science-session
+      name: '@deepseek-ai/dsh-science-session'
+
+    - id: science-session-invariant
+      name: '@deepseek-ai/dsh-science-session/invariant'
+
     - id: agent-presets
       name: '@deepseek-ai/dsh-agent-presets'
       config:

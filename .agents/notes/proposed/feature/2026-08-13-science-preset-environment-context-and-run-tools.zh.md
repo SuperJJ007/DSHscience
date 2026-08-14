@@ -2,6 +2,8 @@
 
 Status: proposed
 
+C3.4 已实现；Phase 3 的最终验证与验收仍待完成。
+
 [English](2026-08-13-science-preset-environment-context-and-run-tools.md) | 中文
 
 ## 问题
@@ -78,7 +80,7 @@ retained projection 继续充当 duplicate guard。在普通首个 iteration 中
 
 ## C3.3 Science Consumer package（已实现）
 
-`packages/science/tool-science` 已实现，package 名为 `@deepseek-ai/dsh-tool-science`。它是现有 Science Session 与 Runtime capability 的 model-facing Consumer。其 static injection 只覆盖 registration 与 Session access 必需的 service。`scienceRuntime` 是 Host-plane optional service，在最早需要它的 operation 通过 `ctx.get('scienceRuntime')` 读取；不得声明 hard injection，以免让 preset 无法挂载，或用 Loader ordering 掩盖 deployment omission。缺少 Runtime 配置时，必须在首个依赖它的 model request 或 tool execution 前 loud failure。本 proposed note 的其余 Phase 3 slice 仍保持 proposed 状态。
+`packages/science/tool-science` 已实现，package 名为 `@deepseek-ai/dsh-tool-science`。它是现有 Science Session 与 Runtime capability 的 model-facing Consumer。其 static injection 只覆盖 registration 与 Session access 必需的 service。`scienceRuntime` 是 Host-plane optional service，在最早需要它的 operation 通过 `ctx.get('scienceRuntime')` 读取；不得声明 hard injection，以免让 preset 无法挂载，或用 Loader ordering 掩盖 deployment omission。缺少 Runtime 配置时，必须在首个依赖它的 model request 或 tool execution 前 loud failure。C3.1 至 C3.4 已实现；本 Note 在整体 Phase 3 的最终验证与验收完成前仍保持 proposed 状态。
 
 package config 有两个 required explicit value：`profileId` 指名 Runtime allowlist 中的一个 profile，`modeRevision` 指名写入 `ScienceModeRef` 的 deployment-owned Science prompt/tool revision。`profileId` 使用 Science Session decoder 已经强制的 durable safe-ID grammar 与 128-character maximum；`modeRevision` 必须 trimmed、non-empty，且最长 128 characters。二者都不提供 default，也不从 environment variable、filesystem discovery 或首个 Runtime profile 推断。Runtime 配置继续要求自己的显式 Host Cordis row，并包含已有 Conda prefix 的确切路径。
 
@@ -114,15 +116,15 @@ canonical run value 包含 run ID、language、terminal status、environment rev
 
 test 覆盖 missing agent、missing Runtime、config validation、first bind success、durable invalid environment、request 前的 bind cancellation/failure、resume without rebind、mode revision mismatch、first-assembly context replacement、no-I/O diagnostic assembly、exact request-header/call provenance、Python/R success 与每种 terminal status、busy rejection without queueing、infrastructure error、canonical output truncation、renderer、presentation metadata、dispose，以及 Standard scope 中缺席。typed same-process value 不在 Consumer 内重新验证；parser、durable、tool JSON 与 service-availability edge 保留其现有 validation owner。
 
-## C3.4 内置 Science preset 与 Host composition
+## C3.4 内置 Science preset 与 Host composition（已实现）
 
-新增 `apps/cli/config/agent-presets/science/preset.yml` 与 `agent.cordis.yml`。agent realm 包含简短 Science persona、`@deepseek-ai/dsh-tool-science`、`@deepseek-ai/dsh-tool-fs/read-only`、`@deepseek-ai/dsh-tool-fs-search`、basic compaction provider、compact command、位于其 required isolated realm 的 tool-result pruner、filesystem skill provider 与 skill tool、ask-user，以及 todo。`tool-science` row 提供显式 `profileId` 与 `modeRevision`。通过现有 preset 机制保持 deterministic row ID 与 tool ordering。
+本实现新增 `apps/cli/config/agent-presets/science/preset.yml` 与 `agent.cordis.yml`。agent realm 包含简短 Science persona、`@deepseek-ai/dsh-tool-science`、`@deepseek-ai/dsh-tool-fs/read-only`、`@deepseek-ai/dsh-tool-fs-search`、basic compaction provider、compact command、位于其 required isolated realm 的 tool-result pruner、filesystem skill provider 与 skill tool、ask-user，以及 todo。`tool-science` row 提供显式 `profileId` 与 `modeRevision`。现有 preset 机制保持 deterministic row ID 与 tool ordering。
 
-preset 排除 bash/pwsh tool、完整 filesystem write/edit 与 string-replace tool、job、subagent/workflow tool、Goal、Code Mode、self-modification，以及 Phase 4 publication tool。通过 assembled tool roster 验证排除项，而不是根据 YAML text 缺席推断。filesystem search 可以通过现有 subprocess Consumer 执行固定 packaged `rg`；这不授予 model-selected shell command。
+该 preset 排除 bash/pwsh tool、完整 filesystem write/edit 与 string-replace tool、job、subagent/workflow tool、Goal、Code Mode、self-modification，以及 Phase 4 publication tool。assembled tool roster 验证这些排除项，而不是根据 YAML text 缺席推断。filesystem search 可以通过现有 subprocess Consumer 执行固定 packaged `rg`；这不授予 model-selected shell command。
 
-凡是接纳 Science event 的 Host composition，都挂载 `science-session` 与其 invariant，并在一个显式 deployment row 中以非空 allowlisted profile 挂载 `science-runtime`。内置 preset 不得包含 real machine path，也不得 auto-discover Conda。test/snapshot composition 通过 dedicated fixture 提供 fake prefix 或 fake Runtime。Raw 与 Web resolver manifest 为每个 bare Cordis plugin row 列出 base npm package，包括 `/read-only` entry 所属的 `@deepseek-ai/dsh-tool-fs`。
+凡是接纳 Science event 的 Host composition，都挂载 `science-session` 与其 invariant；随包交付的 Web Host 已挂载。Runtime 仍是带非空 allowlisted profile 的显式 deployment configuration，而不是 preset 或隐式 Host default。内置 preset 不含 real machine path，也不 auto-discover Conda。test/snapshot composition 通过 dedicated fixture 提供 fake prefix 或 fake Runtime。Raw 与 Web resolver manifest 为每个 bare Cordis plugin row 列出 base npm package，包括 `/read-only` entry 所属的 `@deepseek-ai/dsh-tool-fs`。
 
-更新 workspace metadata、compiler face、config/composition generator、generated catalog、package README、Science subsystem 文档与各 owner 要求的 website projection。通过真实可运行 assembled Science example 增加 keyless snapshot，证明 model-visible persona、environment context 与确切三个 Science tool。fixture 可以用 fake Runtime 证明 composition/replay，但不得描述为 real Python/R acceptance。
+本实现更新 workspace metadata、compiler face、config/composition generator、generated catalog、package README、Science subsystem 文档与各 owner 要求的 website projection。它的 keyless snapshot 使用真实可运行的 assembled Science example，证明 model-visible persona、environment context 与确切三个 Science tool。fixture 以 fake Runtime 证明 composition/replay，不是 real Python/R acceptance。
 
 ## Failure 与 replay semantics
 

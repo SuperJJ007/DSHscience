@@ -12,4 +12,4 @@ Science 组拥有精简、读取时必需的记录，以及记录环境观测和
 
 domain fold 拥有 Science transition；projection code 推进同一 fold semantics，不维护第二套 provenance state machine。public package root 让 mutable replay 与 checkpoint machinery 保持私有。
 
-Runtime 通过共享 subprocess 与 sandbox 服务观测已配置的现有 prefix，并启动全新的 host-local Python/R process。`tool-science` 消费该 operation，而不重复 Science Session mutation。尚未组合 built-in Science preset、chart、Outcome 或 UI Consumer。
+随包交付的 `science` preset 把 `tool-science` 与只读 filesystem access、search、compaction、skill、ask-user 和 todo tool 组合在一起。任何准入 Science event 的 Host 都挂载 Science Session domain 和 invariant；随包交付的 Web Host 已挂载。deployment 显式提供带 allowlist 现有 prefix 的 Runtime row；preset 不提供 Runtime default 或 machine path。chart、Outcome publication 和 Details UI Consumer 仍是独立工作。

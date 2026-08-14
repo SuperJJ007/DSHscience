@@ -1,8 +1,8 @@
 /**
  * Folded local Conda implementation of the Phase 2 Science Runtime operation
- * service. The Runtime itself registers no model input; the existing
- * `tool-science` Consumer calls `ctx.scienceRuntime`. No shipped profile entry
- * composes that Consumer.
+ * service. The Runtime itself registers no model input; the shipped `science`
+ * preset composes the `tool-science` Consumer, whose Runtime remains explicit
+ * deployment configuration.
  *
  * @module @deepseek-ai/dsh-science-runtime
  */

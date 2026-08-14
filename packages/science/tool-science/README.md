@@ -72,5 +72,5 @@ Tool schemas are prefix-stable until Consumer registration changes; tool results
 
 ## Known Limitations and Deferred Work
 
-- No built-in preset composes this Consumer; C3.4 owns preset and assembled-transcript work.
+- The shipped `science` preset composes this Consumer. Its Runtime remains explicit deployment configuration; the assembled transcript proves composition with a fake Runtime, not real Python/R acceptance.
 - It does not save charts, publish Outcomes, manage environments or packages, maintain kernels, spawn directly, or provide network isolation.

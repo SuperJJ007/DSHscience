@@ -2,6 +2,8 @@
 
 Status: proposed
 
+C3.4 is implemented; Phase 3 final verification and acceptance remain pending.
+
 English | [中文](2026-08-13-science-preset-environment-context-and-run-tools.zh.md)
 
 ## Problem
@@ -78,7 +80,7 @@ A separate npm package becomes justified only if the read-only plugin acquires d
 
 ## C3.3 Science Consumer package (implemented)
 
-`packages/science/tool-science` is implemented as `@deepseek-ai/dsh-tool-science`. It is the model-facing Consumer for the existing Science Session and Runtime capability. Its static injections cover only services required for registration and Session access. `scienceRuntime` is an optional Host-plane service read with `ctx.get('scienceRuntime')` at the earliest operation that needs it; do not declare a hard injection that prevents the preset from mounting or hides a deployment omission behind Loader ordering. Missing Runtime configuration fails loudly before the first model request or tool execution that depends on it. The remaining Phase 3 slices in this proposed note retain their proposed status.
+`packages/science/tool-science` is implemented as `@deepseek-ai/dsh-tool-science`. It is the model-facing Consumer for the existing Science Session and Runtime capability. Its static injections cover only services required for registration and Session access. `scienceRuntime` is an optional Host-plane service read with `ctx.get('scienceRuntime')` at the earliest operation that needs it; do not declare a hard injection that prevents the preset from mounting or hides a deployment omission behind Loader ordering. Missing Runtime configuration fails loudly before the first model request or tool execution that depends on it. C3.1 through C3.4 are implemented; this Note remains proposed until whole-Phase-3 final verification and acceptance complete.
 
 The package config has two required, explicit values: `profileId`, naming one Runtime allowlisted profile, and `modeRevision`, naming the deployment-owned Science prompt/tool revision written into `ScienceModeRef`. `profileId` uses the durable safe-ID grammar and 128-character maximum already enforced by the Science Session decoder; `modeRevision` is trimmed, non-empty, and at most 128 characters. Do not provide a default or infer either value from environment variables, filesystem discovery, or the first Runtime profile. Runtime configuration continues to require its own explicit Host Cordis row with exact existing Conda prefixes.
 
@@ -114,15 +116,15 @@ The canonical run value contains run ID, language, terminal status, environment 
 
 Tests cover missing agent, missing Runtime, config validation, first bind success, durable invalid environment, bind cancellation/failure before request, resume without rebind, mode revision mismatch, first-assembly context replacement, no-I/O diagnostic assembly, exact request-header and call provenance, Python and R success and every terminal status, busy rejection without queueing, infrastructure errors, canonical output truncation, renderers, presentation metadata, disposal, and absence from Standard scope. Typed same-process values are not revalidated inside the Consumer; parser, durable, tool JSON, and service-availability edges retain their existing validation owners.
 
-## C3.4 Built-in Science preset and Host composition
+## C3.4 Built-in Science preset and Host composition (implemented)
 
-Add `apps/cli/config/agent-presets/science/preset.yml` and `agent.cordis.yml`. The agent realm includes the short Science persona, `@deepseek-ai/dsh-tool-science`, `@deepseek-ai/dsh-tool-fs/read-only`, `@deepseek-ai/dsh-tool-fs-search`, the basic compaction provider, compact command, tool-result pruner in its required isolated realm, filesystem skill provider and skill tool, ask-user, and todo. The `tool-science` row supplies explicit `profileId` and `modeRevision` values. Preserve deterministic row IDs and tool ordering through the existing preset mechanisms.
+The implementation adds `apps/cli/config/agent-presets/science/preset.yml` and `agent.cordis.yml`. The agent realm includes the short Science persona, `@deepseek-ai/dsh-tool-science`, `@deepseek-ai/dsh-tool-fs/read-only`, `@deepseek-ai/dsh-tool-fs-search`, the basic compaction provider, compact command, tool-result pruner in its required isolated realm, filesystem skill provider and skill tool, ask-user, and todo. The `tool-science` row supplies explicit `profileId` and `modeRevision` values. The existing preset mechanisms preserve deterministic row IDs and tool ordering.
 
-The preset excludes bash and pwsh tools, full filesystem write/edit and string-replace tools, jobs, subagent and workflow tools, Goal, Code Mode, self-modification, and Phase 4 publication tools. Exclusion is verified from the assembled tool roster, not inferred from absent YAML text. Filesystem search may execute the fixed packaged `rg` through its existing subprocess Consumer; that does not grant a model-selected shell command.
+The preset excludes bash and pwsh tools, full filesystem write/edit and string-replace tools, jobs, subagent and workflow tools, Goal, Code Mode, self-modification, and Phase 4 publication tools. The assembled tool roster verifies those exclusions rather than inferring them from absent YAML text. Filesystem search may execute the fixed packaged `rg` through its existing subprocess Consumer; that does not grant a model-selected shell command.
 
-Host composition mounts `science-session` and its invariant wherever Science events are admitted, and mounts `science-runtime` in an explicit deployment row with non-empty allowlisted profiles. The built-in preset must not contain real machine paths and must not auto-discover Conda. Test and snapshot compositions provide fake prefixes or a fake Runtime through dedicated fixtures. Raw and Web resolver manifests name the base npm packages for every bare Cordis plugin row, including `@deepseek-ai/dsh-tool-fs` for its `/read-only` entry.
+Any Host composition that admits Science events mounts `science-session` and its invariant; the shipped Web Host does so. The Runtime remains explicit deployment configuration with a non-empty allowlisted profile, rather than a preset or implicit Host default. The built-in preset contains neither real machine paths nor Conda autodiscovery. Test and snapshot compositions provide fake prefixes or a fake Runtime through dedicated fixtures. Raw and Web resolver manifests name the base npm packages for every bare Cordis plugin row, including `@deepseek-ai/dsh-tool-fs` for its `/read-only` entry.
 
-Update workspace metadata, compiler faces, config/composition generators, generated catalogs, package READMEs, Science subsystem documentation, and the website projection where those owners require it. Add a keyless snapshot through a real runnable assembled Science example that proves the model-visible persona, environment context, and exact three Science tools. The fixture may prove composition and replay with a fake Runtime; it must not be described as real Python/R acceptance.
+The implementation updates workspace metadata, compiler faces, config/composition generators, generated catalogs, package READMEs, Science subsystem documentation, and the website projection where those owners require it. Its keyless snapshot uses a real runnable assembled Science example to prove the model-visible persona, environment context, and exact three Science tools. The fixture proves composition and replay with a fake Runtime and is not real Python/R acceptance.
 
 ## Failure and replay semantics
 

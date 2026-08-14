@@ -72,5 +72,5 @@ Consumer registration 不变时 tool schema 前缀稳定；tool result 追加在
 
 ## Known Limitations and Deferred Work
 
-- 没有 built-in preset 组合该 Consumer；C3.4 负责 preset 与 assembled-transcript 工作。
+- 随包交付的 `science` preset 组合该 Consumer。其 Runtime 仍是显式 deployment configuration；assembled transcript 以 fake Runtime 证明 composition，不是 real Python/R acceptance。
 - 它不保存 chart、发布 Outcome、管理 environment/package、维持 kernel、直接 spawn，或提供 network isolation。

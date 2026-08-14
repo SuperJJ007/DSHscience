@@ -12,4 +12,4 @@ The Science group owns compact, required-on-read records and the host-local Runt
 
 The domain fold owns Science transitions; projection code advances that same fold semantics and does not maintain a second provenance state machine. The public package root keeps mutable replay and checkpoint machinery private.
 
-The Runtime observes configured existing prefixes and starts fresh host-local Python/R processes through shared subprocess and sandbox services. `tool-science` consumes that operation without duplicating Science Session mutation. No built-in Science preset, chart, Outcome, or UI Consumer is composed yet.
+The shipped `science` preset composes `tool-science` with read-only filesystem access, search, compaction, skills, ask-user, and todo tools. Every Host that admits Science events mounts the Science Session domain and invariant; the shipped Web Host does so. A deployment explicitly provides the Runtime row with allowlisted existing prefixes; the preset supplies neither a Runtime default nor a machine path. Charts, Outcome publication, and a Details UI Consumer remain separate work.

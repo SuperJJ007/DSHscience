@@ -1,0 +1,60 @@
+# The `science` agent preset: a narrow, file-oriented analysis composition.
+#
+# The deployment Host owns the explicit Science Runtime row, its allowlisted
+# existing prefixes, Session invariant, and process confinement. This preset
+# exposes only the model-facing Consumer; it never discovers an environment or
+# supplies a Runtime default.
+
+- id: persona
+  name: '@deepseek-ai/dsh-persona'
+  config:
+    text: >-
+      You are a Science agent powered by the {{model}} model. Work reproducibly: inspect durable Science state, keep reusable state in files, and use the approved Python or R tools only when the configured environment permits it.
+
+- id: tool-science
+  name: '@deepseek-ai/dsh-tool-science'
+  config:
+    profileId: science
+    modeRevision: science-v1
+
+- id: tool-fs-read-only
+  name: '@deepseek-ai/dsh-tool-fs/read-only'
+
+- id: tool-fs-search
+  name: '@deepseek-ai/dsh-tool-fs-search'
+  config:
+    sampleOverCapGlobResults: false
+
+- id: compaction
+  name: cordis:group
+  group: true
+  isolate:
+    compaction: true
+    toolResultPruner: true
+  config:
+    - id: compaction-basic
+      name: '@deepseek-ai/dsh-compaction-basic'
+
+    - id: command-compact
+      name: '@deepseek-ai/dsh-command-compact'
+
+    - id: tool-result-pruner
+      name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+      config:
+        thresholdChars: 8192
+        headChars: 4096
+        tailChars: 1024
+
+- id: skill-filesystem
+  name: '@deepseek-ai/dsh-skill-filesystem'
+
+- id: tool-skill
+  name: '@deepseek-ai/dsh-tool-skill'
+
+- id: tool-ask-user
+  name: '@deepseek-ai/dsh-tool-ask-user'
+
+- id: tool-todo
+  name: '@deepseek-ai/dsh-tool-todo'
+  config:
+    allowParallelInProgress: true

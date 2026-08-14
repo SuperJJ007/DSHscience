@@ -28,6 +28,7 @@ const BASE_PATCH = join(REPO_ROOT, 'packages/bundle/base/cordis.patch.yml')
 const WEB_PATCH = join(REPO_ROOT, 'packages/bundle/web-app/cordis.patch.yml')
 /** The installation anchor whose dependency surface the preset module fallback mirrors. */
 const INSTALL_ANCHOR = join(REPO_ROOT, 'apps/cli/package.json')
+const SCIENCE_RUNTIME_FIXTURE = fileURLToPath(new URL('./fixtures/science-runtime.ts', import.meta.url))
 const MINIMAL_PROMPT = 'You are a helpful software engineer assistant.'
 const MINIMAL_BASH_DESCRIPTION = `Run commands in a bash shell
 * When invoking this tool, the contents of the "command" parameter does NOT need to be XML-escaped.
@@ -41,7 +42,7 @@ const MINIMAL_BASH_DESCRIPTION = `Run commands in a bash shell
 /**
  * Boot the shipped Web composition, minus the rows that would bind a port,
  * touch the network, or write outside the test. Everything that decides an
- * agent's capabilities is the real thing, including both shipped presets.
+ * agent's capabilities is the real thing, including every shipped preset.
  */
 async function bootWeb(settingsFile: string, extra: PatchOptions[] = []): Promise<Context> {
   const storageRoot = join(dirname(settingsFile), 'storages')
@@ -54,6 +55,9 @@ async function bootWeb(settingsFile: string, extra: PatchOptions[] = []): Promis
     // outcome. Point it at a temp file for the same reason the roster below
     // names only the shipped root.
     { id: 'settings', config: { path: settingsFile, watch: false } },
+    // Vitest's root already supplies this service so every focused package
+    // companion participates without registering a second service.
+    { id: 'invariants', disabled: true },
     // storage-json's root is anchored to the real $DSH_HOME. Unpinned, this
     // file writes the developer's own `~/.dsh/storages/` — and then reads it
     // back on the next run, so a stored document from any other build decides
@@ -138,7 +142,9 @@ let ctx: Context
 beforeAll(async () => {
   const settingsFile = join(await mkdtemp(join(tmpdir(), 'dsh-web-presets-')), 'settings.yaml')
   await writeFile(settingsFile, '{}\n')
-  ctx = await bootWeb(settingsFile)
+  ctx = await bootWeb(settingsFile, [{ insert: [
+    { id: 'science-runtime-fixture', name: SCIENCE_RUNTIME_FIXTURE },
+  ] }])
 }, 120_000)
 
 describe('the shipped Web composition', () => {
@@ -178,12 +184,54 @@ describe('the shipped Web composition', () => {
     }
   })
 
-  it('supplies both shipped presets, and only those, from the system root', async () => {
+  it('supplies every shipped preset from the system root', async () => {
     const listed = await ctx.agentPresets.list()
 
-    expect(listed.map(preset => preset.id).sort()).toEqual(['code', 'cordis', 'minimal', 'standard'])
+    expect(listed.map(preset => preset.id).sort()).toEqual(['code', 'cordis', 'minimal', 'science', 'standard'])
     expect(listed.every(preset => preset.trust === 'system')).toBe(true)
     expect(ctx.agentPresets.defaultId).toBe('standard')
+  })
+
+  it('composes the Science transcript with only its approved roster', async () => {
+    const handle = await ctx.agents.create({
+      sessionId: SessionId('preset-science'),
+      meta: { agentPreset: 'science' },
+      setup: agentCtx => ctx.agentPresets.mount(agentCtx, 'science').then(() => undefined),
+    })
+    try {
+      const tools = toolNames(ctx, handle.agent)
+      expect(tools).toEqual([
+        'ask_user_question', 'get_science_state', 'glob', 'grep', 'read', 'read_image',
+        'run_python', 'run_r', 'skill', 'todo_write',
+      ])
+      for (const forbidden of [
+        'bash', 'edit', 'write', 'str_replace_editor', 'job_list', 'subagent', 'workflow',
+        'create_goal', 'cordis_mount', 'run_code', 'save_chart',
+      ]) {
+        expect(tools).not.toContain(forbidden)
+      }
+
+      const assembly = await ctx.systemPrompt.assemble({
+        agent: handle.agent,
+        scope: handle.agent,
+        signal: new AbortController().signal,
+      })
+      expect(assembly.sections.find(section => section.name === 'deployment:persona')?.text)
+        .toContain('You are a Science agent powered by the {{model}} model.')
+      expect(assembly.sections.find(section => section.name === 'tool:science')?.text)
+        .toContain('Science runs use fresh Python or R processes.')
+      expect(assembly.contexts.find(context => context.name === 'science:environment')).toEqual({
+        name: 'science:environment',
+        text: 'Science mode revision: science-v1\nProfile: science\nEnvironment revision 1: applied\nPython: available (3.13; aaaaaaaaaaaaaaaa…)\nR: not configured\nEach Python or R call starts a fresh process. Keep reusable state in files via SCIENCE_STATE_DIR or SCIENCE_ARTIFACT_DIR.\nLatest run: none',
+      })
+      expect(handle.agent.session.events
+        .filter(event => event.type.startsWith('science/'))
+        .map(event => event.type)).toEqual([
+        'science/mode-bound', 'science/environment-bound',
+      ])
+    } finally {
+      await handle.dispose()
+    }
   })
 
   it('composes the full agent from `standard`', async () => {

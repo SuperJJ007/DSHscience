@@ -1,0 +1,93 @@
+{
+  "sections": [
+    {
+      "name": "deployment:persona",
+      "text": "You are a Science agent powered by the {{model}} model. Work reproducibly: inspect durable Science state, keep reusable state in files, and use the approved Python or R tools only when the configured environment permits it."
+    },
+    {
+      "name": "tool:science",
+      "text": "Science runs use fresh Python or R processes. Persist reusable state explicitly in files. A terminal run failure is a result to inspect; an infrastructure failure means the tool could not establish a trustworthy run. Use get_science_state when you need the current durable environment or run summary."
+    }
+  ],
+  "contexts": [
+    {
+      "name": "sandbox:policy",
+      "text": "Current DSH file policy: workspace-write. Any available operation enforced by the DSH file sandbox may modify files under the session workspace: \"{{cwd}}\". Some platform temporary areas may also be writable."
+    },
+    {
+      "name": "approval:policy",
+      "text": "Approval policy: ask. Operations that require approval may ask through the configured answerers; without an available answerer, the request fails closed."
+    },
+    {
+      "name": "science:environment",
+      "text": "Science mode revision: science-v1\nProfile: science\nEnvironment revision 1: applied\nPython: available (3.13; aaaaaaaaaaaaaaaa…)\nR: not configured\nEach Python or R call starts a fresh process. Keep reusable state in files via SCIENCE_STATE_DIR or SCIENCE_ARTIFACT_DIR.\nLatest run: none"
+    }
+  ],
+  "tools": [
+    "ask_user_question",
+    "get_science_state",
+    "glob",
+    "grep",
+    "read",
+    "read_image",
+    "run_python",
+    "run_r",
+    "skill",
+    "todo_write"
+  ],
+  "durableEvents": [
+    {
+      "type": "permission/preset",
+      "data": {
+        "preset": "workspace-write"
+      }
+    },
+    {
+      "type": "sandbox/mode",
+      "data": {
+        "mode": "workspace-write"
+      }
+    },
+    {
+      "type": "approval/policy",
+      "data": {
+        "policy": "ask"
+      }
+    },
+    {
+      "type": "science/mode-bound",
+      "data": {
+        "version": 1,
+        "mode": {
+          "modeId": "science",
+          "presetId": "science",
+          "modeRevision": "science-v1"
+        }
+      }
+    },
+    {
+      "type": "science/environment-bound",
+      "data": {
+        "version": 1,
+        "environment": {
+          "revision": 1,
+          "profileId": "science",
+          "configuredAt": 0,
+          "validatedAt": 0,
+          "status": "applied",
+          "python": {
+            "language": "python",
+            "configuredPrefix": "/fixture/prefix",
+            "canonicalPrefix": "/fixture/prefix",
+            "executable": "/fixture/prefix/bin/python",
+            "executableIdentity": "fixture",
+            "languageVersion": "3.13",
+            "condaHistorySha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "bindingFingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "capability": "available"
+          }
+        }
+      }
+    }
+  ]
+}
